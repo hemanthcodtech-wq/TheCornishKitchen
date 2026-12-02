@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8EE;
+  --color-beige: #E8D8C3;
+  --color-brown: #795548;
+  --color-chocolate: #38241C;
+  --color-gold: #C49152;
+  --color-ink: #30241E;
+  --color-muted: #75665D;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+:root {
+  --bg-primary: #FFF8EE;
+  --bg-secondary: #E8D8C3;
+  --brand-brown: #795548;
+  --brand-chocolate: #38241C;
+  --brand-gold: #C49152;
+  --text-primary: #30241E;
+  --text-muted: #75665D;
+  --surface-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  ::selection {
+    background-color: #C49152;
+    color: #FFFFFF;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #C49152;
+    outline-offset: 3px;
+  }
+}
+
+/* Fluid editorial typography */
+.heading-hero {
+  font-size: clamp(2.65rem, 6vw, 5.5rem);
+  line-height: 1.04;
+}
+
+.heading-xl {
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  line-height: 1.08;
+}
+
+.heading-lg {
+  font-size: clamp(1.75rem, 3.3vw, 2.95rem);
+  line-height: 1.12;
+}
+
+.heading-md {
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  line-height: 1.2;
+}
+
+/* Subtle paper & flour grain overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(121, 85, 72, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(196, 145, 82, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Animated hover underline for nav links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle coffee steam keyframes */
+@keyframes steamRise {
+  0% {
+    transform: translateY(10px) scaleX(0.95);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-28px) scaleX(1.08);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 4.2s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 4.8s ease-in-out 1.2s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamRise 4.5s ease-in-out 2.3s infinite;
+}
+
+/* Horizontal scrollbar hiding for sticky category pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for mobile bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom cursor hiding default cursor on eligible pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor label {
+    cursor: auto;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
