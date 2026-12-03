@@ -21,7 +21,7 @@ export default function About() {
     <PageTransition>
       <SEO
         title="About Us | The Cornish Kitchen — Bakery & Café in Moonta Bay"
-        description="Discover the story behind The Cornish Kitchen in Moonta Bay, South Australia—combining approximately 35 years of bakery heritage with a warm café experience since 2023."
+        description="Discover the story behind The Cornish Kitchen in Moonta Bay, South Australia—combining over 45 years of bakery heritage with a warm café experience since 2023."
         path="/about"
       />
 
@@ -47,7 +47,7 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-[#75665D] text-base sm:text-lg leading-relaxed">
                 <p>
-                  The Cornish Kitchen brings approximately 35 years of bakery heritage together
+                  The Cornish Kitchen brings over 45 years of bakery heritage together
                   with a welcoming, everyday café experience.
                 </p>
                 <p>

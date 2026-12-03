@@ -9,8 +9,8 @@ export const businessData = {
   tagline: 'Freshly Baked. Locally Loved.',
   supportingTagline:
     'Traditional bakery favourites, delicious meals and quality coffee in the heart of Moonta Bay.',
-  heritageNote: 'Approximately 35 years of bakery heritage',
-  establishedBadge: 'ESTABLISHED APPROXIMATELY 35 YEARS AGO · MOONTA BAY, SA',
+  heritageNote: 'Over 45 years of bakery heritage',
+  establishedBadge: 'OVER 45 YEARS OF BAKERY HERITAGE · MOONTA BAY, SA',
   ownershipSince: '2023',
   ownershipNote: 'Under current ownership since 2023',
   siteUrl: 'https://thecornishkitchen.com.au',

@@ -85,7 +85,7 @@ export function HeroSection() {
           <div className="hero-stagger inline-flex items-center gap-3 text-[#C49152] mb-5">
             <WheatIllustration className="w-5 h-8 text-[#C49152]" />
             <span className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-[#E8D8C3]">
-              ESTABLISHED APPROXIMATELY 35 YEARS AGO · MOONTA BAY, SA
+              OVER 45 YEARS OF BAKERY HERITAGE · MOONTA BAY, SA
             </span>
           </div>
 

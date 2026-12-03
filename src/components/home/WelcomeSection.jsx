@@ -43,7 +43,7 @@ export function WelcomeSection() {
 
             <div className="space-y-4 text-[#75665D] text-base sm:text-lg leading-relaxed">
               <p>
-                With approximately 35 years of history, The Cornish Kitchen has a longstanding
+                With over 45 years of history, The Cornish Kitchen has a longstanding
                 connection with the local bakery community. Under our ownership since 2023, we
                 continue to celebrate traditional bakery favourites while offering a welcoming café
                 experience.

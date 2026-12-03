@@ -137,7 +137,7 @@ export default function CafeMenu() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                 {section.items.map((item, idx) => (
                   <MenuCard key={item.id} item={item} index={idx} />
                 ))}

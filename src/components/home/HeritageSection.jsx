@@ -17,12 +17,12 @@ export function HeritageSection() {
             </div>
 
             <h2 className="font-display heading-xl text-[#FFF8EE]">
-              Approximately 35 Years of Bakery Heritage
+              Over 45 Years of Bakery Heritage
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-[#FFF8EE]/15">
               <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#C49152]">~35 Years</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#C49152]">45+ Years</p>
                 <p className="text-xs sm:text-sm text-[#E8D8C3]/85 mt-1">
                   Of local bakery heritage
                 </p>
@@ -42,7 +42,7 @@ export function HeritageSection() {
             </div>
 
             <p className="text-[#E8D8C3]/90 leading-relaxed text-base">
-              With approximately 35 years of bakery heritage behind us and our current team at the
+              With over 45 years of bakery heritage behind us and our current team at the
               helm since 2023, The Cornish Kitchen remains dedicated to classic baking, freshly
               prepared café meals and genuine local hospitality.
             </p>
