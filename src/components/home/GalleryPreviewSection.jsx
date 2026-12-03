@@ -10,14 +10,14 @@ export function GalleryPreviewSection() {
   const [activeIndex, setActiveIndex] = useState(null)
 
   const layoutSpans = [
-    'md:col-span-5 md:row-span-2',
-    'md:col-span-4',
-    'md:col-span-3',
-    'md:col-span-3',
-    'md:col-span-4',
-    'md:col-span-4',
-    'md:col-span-4',
-    'md:col-span-4',
+    'md:col-span-6 md:row-span-1',
+    'md:col-span-6 md:row-span-1',
+    'md:col-span-4 md:row-span-2',
+    'md:col-span-5 md:row-span-1',
+    'md:col-span-3 md:row-span-1',
+    'md:col-span-4 md:row-span-1',
+    'md:col-span-4 md:row-span-1',
+    'md:col-span-4 md:row-span-1',
   ]
 
   return (
@@ -49,11 +49,21 @@ export function GalleryPreviewSection() {
                 layoutSpans[idx] || 'md:col-span-4'
               }`}
             >
-              <ResponsiveImage
-                imageKey={item.imageKey}
-                alt={item.alt}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              {item.src ? (
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <ResponsiveImage
+                  imageKey={item.imageKey}
+                  alt={item.alt}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#231510]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
                 <div>
                   <span className="text-[11px] uppercase tracking-widest text-[#C49152] font-medium">

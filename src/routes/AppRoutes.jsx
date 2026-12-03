@@ -5,6 +5,8 @@ import { Layout } from '../components/layout/Layout'
 
 const Home = lazy(() => import('../pages/Home'))
 const Menu = lazy(() => import('../pages/Menu'))
+const BakeryMenu = lazy(() => import('../pages/BakeryMenu'))
+const CafeMenu = lazy(() => import('../pages/CafeMenu'))
 const MenuCategory = lazy(() => import('../pages/MenuCategory'))
 const About = lazy(() => import('../pages/About'))
 const Services = lazy(() => import('../pages/Services'))
@@ -39,7 +41,8 @@ export function AppRoutes() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/menu" element={<Menu />} />
-            <Route path="/menu/bakery" element={<MenuCategory group="bakery" />} />
+            <Route path="/menu/bakery" element={<BakeryMenu />} />
+            <Route path="/menu/cafe" element={<CafeMenu />} />
             <Route path="/menu/breakfast" element={<MenuCategory group="breakfast" />} />
             <Route path="/menu/lunch" element={<MenuCategory group="lunch" />} />
             <Route path="/menu/drinks" element={<MenuCategory group="drinks" />} />

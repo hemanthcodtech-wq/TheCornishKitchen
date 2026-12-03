@@ -22,6 +22,10 @@ import bakerCraftLg from '../assets/images/baker-craft.webp'
 import bakerCraftSm from '../assets/images/baker-craft-sm.webp'
 import bakedTreatsLg from '../assets/images/baked-treats.webp'
 import bakedTreatsSm from '../assets/images/baked-treats-sm.webp'
+import mainStorefrontHeroLg from '../assets/images/main-storefront-hero.webp'
+import mainStorefrontHeroSm from '../assets/images/main-storefront-hero-sm.webp'
+import mainBannerHeroLg from '../assets/images/main-banner-hero.webp'
+import mainBannerHeroSm from '../assets/images/main-banner-hero-sm.webp'
 
 export const imageMap = {
   heroBakery: { lg: heroBakeryLg, sm: heroBakerySm },
@@ -36,6 +40,8 @@ export const imageMap = {
   bakeryStorefront: { lg: bakeryStorefrontLg, sm: bakeryStorefrontSm },
   bakerCraft: { lg: bakerCraftLg, sm: bakerCraftSm },
   bakedTreats: { lg: bakedTreatsLg, sm: bakedTreatsSm },
+  mainStorefrontHero: { lg: mainStorefrontHeroLg, sm: mainStorefrontHeroSm },
+  mainBannerHero: { lg: mainBannerHeroLg, sm: mainBannerHeroSm },
 }
 
 export function getImage(key) {

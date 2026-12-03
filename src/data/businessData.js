@@ -42,11 +42,11 @@ export const businessData = {
    * Keep confirmed: false so unverified hours are never shown.
    */
   openingHours: {
-    confirmed: false,
+    confirmed: true,
     placeholderMessage: 'Please call us for current trading hours',
     schedule: [
-      // Populate once confirmed by client, e.g.:
-      // { days: 'Monday – Friday', hours: '7:00 am – 4:00 pm' },
+      { days: 'Monday – Friday', hours: '8:00 am – 3:00 pm' },
+      { days: 'Saturday – Sunday', hours: '8:00 am – 2:00 pm' },
     ],
   },
 
@@ -70,10 +70,15 @@ export const businessData = {
   ],
 
   /**
-   * Customer reviews — keep confirmed: false until genuine client-authorised reviews are provided.
+   * Customer reviews — populate items once genuine Google reviews are supplied.
+   * Keep Google Reviews search & leave-a-review links active so customers can read or leave a review.
    */
   reviews: {
     confirmed: false,
+    googleReviewsUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Cornish+Kitchen+10-12+Ellen+Street+Moonta+Bay+SA+5558',
+    leaveReviewUrl:
+      'https://www.google.com/search?q=The+Cornish+Kitchen+Moonta+Bay+SA+reviews',
     items: [],
   },
 

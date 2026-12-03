@@ -93,11 +93,21 @@ export default function Gallery() {
                   className="group relative block w-full rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 text-left bg-[#E8D8C3]"
                   aria-label={`Open ${item.title} in full-screen lightbox`}
                 >
-                  <ResponsiveImage
-                    imageKey={item.imageKey}
-                    alt={item.alt}
-                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {item.src ? (
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <ResponsiveImage
+                      imageKey={item.imageKey}
+                      alt={item.alt}
+                      className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
                   <div className="p-4 sm:p-5 bg-[#FFFFFF] border-t border-[#795548]/10">
                     <span className="text-[11px] uppercase tracking-wider text-[#C49152] font-semibold">
                       {item.category}
@@ -110,8 +120,8 @@ export default function Gallery() {
           </div>
 
           <p className="text-xs text-[#75665D] italic text-center pt-4">
-            Representative bakery photography shown during development; genuine photography from
-            10–12 Ellen Street will be updated when supplied.
+            Real moments, freshly baked favourites and heritage pieces from The Cornish Kitchen in
+            Moonta Bay.
           </p>
         </div>
       </section>

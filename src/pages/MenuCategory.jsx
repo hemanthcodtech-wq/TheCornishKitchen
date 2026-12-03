@@ -5,9 +5,12 @@ import { PageHero } from '../components/common/PageHero'
 import { MenuBrowser } from '../components/menu/MenuBrowser'
 import { menuGroupMeta } from '../data/menuData'
 
-export default function MenuCategory({ groupKey }) {
-  const meta = menuGroupMeta[groupKey] || menuGroupMeta.bakery
-  const categories = meta.categories.length > 1 ? ['All Products', ...meta.categories] : meta.categories
+export default function MenuCategory({ group, groupKey }) {
+  const resolvedKey = groupKey || group || 'bakery'
+  const meta = menuGroupMeta[resolvedKey] || menuGroupMeta.bakery
+  const groupCategories = meta.categories || []
+  const categories =
+    groupCategories.length > 1 ? ['All Products', ...groupCategories] : groupCategories
 
   return (
     <PageTransition>

@@ -8,7 +8,8 @@ import { MobileMenu } from './MobileMenu'
 
 const menuDropdownLinks = [
   { label: 'All Menu', to: '/menu' },
-  { label: 'Bakery Products', to: '/menu/bakery' },
+  { label: 'Bakery Menu', to: '/menu/bakery' },
+  { label: 'Café Menu', to: '/menu/cafe' },
   { label: 'Breakfast', to: '/menu/breakfast' },
   { label: 'Sandwiches & Lunch', to: '/menu/lunch' },
   { label: 'Coffee & Drinks', to: '/menu/drinks' },

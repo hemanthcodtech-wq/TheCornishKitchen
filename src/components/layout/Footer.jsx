@@ -88,12 +88,12 @@ export function Footer() {
             <h3 className="font-display text-lg text-[#FFF8EE]">Explore Our Menu</h3>
             <ul className="space-y-2.5 text-sm text-[#E8D8C3]/85">
               {[
-                { label: 'Pies', to: '/menu?category=Pies' },
-                { label: 'Sausage Rolls', to: '/menu?category=Sausage Rolls' },
-                { label: 'Pasties', to: '/menu?category=Pasties' },
+                { label: 'Bakery Menu', to: '/menu/bakery' },
+                { label: 'Café Menu', to: '/menu/cafe' },
+                { label: 'Homemade Pasties & Pies', to: '/menu/bakery' },
                 { label: 'Breakfast', to: '/menu/breakfast' },
                 { label: 'Sandwiches & Lunch', to: '/menu/lunch' },
-                { label: 'Coffee & Beverages', to: '/menu/drinks' },
+                { label: 'Coffee & Cold Drinks', to: '/menu/drinks' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link

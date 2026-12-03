@@ -9,7 +9,8 @@ import logoImg from '../../assets/logo/logo.png'
 
 const menuSubLinks = [
   { label: 'Full Menu', to: '/menu' },
-  { label: 'Bakery Products', to: '/menu/bakery' },
+  { label: 'Bakery Menu', to: '/menu/bakery' },
+  { label: 'Café Menu', to: '/menu/cafe' },
   { label: 'Breakfast', to: '/menu/breakfast' },
   { label: 'Sandwiches & Lunch', to: '/menu/lunch' },
   { label: 'Coffee & Drinks', to: '/menu/drinks' },

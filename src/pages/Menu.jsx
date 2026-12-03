@@ -1,4 +1,5 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { PageTransition } from '../components/animations/PageTransition'
 import { SEO } from '../components/common/SEO'
 import { PageHero } from '../components/common/PageHero'
@@ -28,7 +29,48 @@ export default function Menu() {
       />
 
       <section className="bg-[#FFF8EE] py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {/* Dedicated Bakery Menu & Café Menu Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <Link
+              to="/menu/bakery"
+              className="group rounded-3xl bg-[#E8D8C3]/60 hover:bg-[#E8D8C3] border border-[#795548]/15 p-6 sm:p-7 flex items-center justify-between gap-4 transition-colors"
+            >
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#795548] font-semibold">
+                  Dedicated Menu
+                </p>
+                <h2 className="font-display text-2xl text-[#30241E] mt-1">Bakery Menu</h2>
+                <p className="text-sm text-[#75665D] mt-1">
+                  Homemade Cornish pasties, homemade pies &amp; classic sausage rolls
+                </p>
+              </div>
+              <span className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#38241C] text-[#FFF8EE] text-xs font-medium">
+                <span>View</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              to="/menu/cafe"
+              className="group rounded-3xl bg-[#E8D8C3]/60 hover:bg-[#E8D8C3] border border-[#795548]/15 p-6 sm:p-7 flex items-center justify-between gap-4 transition-colors"
+            >
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#795548] font-semibold">
+                  Dedicated Menu
+                </p>
+                <h2 className="font-display text-2xl text-[#30241E] mt-1">Café Menu</h2>
+                <p className="text-sm text-[#75665D] mt-1">
+                  Sandwiches, rolls, hot dogs, steak sandwiches, burgers, breakfast &amp; coffee
+                </p>
+              </div>
+              <span className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#38241C] text-[#FFF8EE] text-xs font-medium">
+                <span>View</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+
           <MenuBrowser key={initialCategory} initialCategory={initialCategory} />
         </div>
       </section>

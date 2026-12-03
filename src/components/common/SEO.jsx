@@ -39,6 +39,24 @@ export function SEO({
       longitude: businessData.maps.coordinates.longitude,
     },
     servesCuisine: ['Australian Bakery', 'Café', 'Breakfast', 'Sandwiches', 'Takeaway'],
+    ...(businessData.openingHours.confirmed
+      ? {
+          openingHoursSpecification: [
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+              opens: '08:00',
+              closes: '15:00',
+            },
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Saturday', 'Sunday'],
+              opens: '08:00',
+              closes: '14:00',
+            },
+          ],
+        }
+      : {}),
   }
 
   return (

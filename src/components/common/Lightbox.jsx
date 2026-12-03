@@ -115,7 +115,7 @@ export function Lightbox({ items, activeIndex, onClose, onSelectIndex }) {
 
             <motion.img
               key={currentItem.id}
-              src={getImage(currentItem.imageKey).lg}
+              src={currentItem.src || getImage(currentItem.imageKey).lg}
               alt={currentItem.alt}
               initial={{ opacity: 0.4, scale: 0.96 }}
               animate={{ opacity: 1, scale: zoomed ? 1.35 : 1 }}
