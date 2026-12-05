@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 
 export function MenuCard({ item, index = 0 }) {
   const hasPrice = typeof item.priceAUD === 'number'
+  const displayPrice = item.priceLabel || (hasPrice ? `$${item.priceAUD.toFixed(2)}` : null)
 
   return (
     <motion.article
@@ -14,19 +15,19 @@ export function MenuCard({ item, index = 0 }) {
       }`}
     >
       <div>
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 className="font-display text-lg sm:text-xl text-[#30241E] group-hover:text-[#795548] transition-colors">
             {item.name}
           </h3>
 
-          {hasPrice && (
+          {displayPrice && (
             <>
               <span
                 className="hidden sm:block flex-1 border-b border-dotted border-[#795548]/25 mx-1"
                 aria-hidden="true"
               />
-              <span className="font-semibold text-[#38241C] text-base sm:text-lg shrink-0 tabular-nums">
-                ${item.priceAUD.toFixed(2)}
+              <span className="font-semibold text-[#38241C] text-sm sm:text-base shrink-0 tabular-nums">
+                {displayPrice}
               </span>
             </>
           )}
@@ -43,7 +44,7 @@ export function MenuCard({ item, index = 0 }) {
 
       <div className="mt-3 pt-2.5 border-t border-[#795548]/10 flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#795548]/80 font-medium">
         <span>{item.category}</span>
-        {item.available && !hasPrice && (
+        {item.available && !displayPrice && (
           <span className="normal-case tracking-normal text-xs text-[#75665D]">
             Ask in-store for price
           </span>

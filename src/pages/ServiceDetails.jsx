@@ -3,6 +3,7 @@ import { CheckCircle2, ChevronRight, Phone } from 'lucide-react'
 import { SEO } from '../components/common/SEO'
 import { PageTransition } from '../components/animations/PageTransition'
 import { ResponsiveImage } from '../components/common/ResponsiveImage'
+import { LocalBakeryTag } from '../components/common/PageHero'
 import { ActionButton } from '../components/common/Button'
 import { FaqAccordion } from '../components/common/FaqAccordion'
 import { servicesData } from '../data/servicesData'
@@ -52,6 +53,21 @@ export default function ServiceDetails() {
             <ChevronRight className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
             <span className="text-[#C49152]">{service.title}</span>
           </nav>
+
+          <div className="mb-4">
+            <LocalBakeryTag />
+          </div>
+
+          <div className="mb-4">
+            <p className="inline-flex items-baseline gap-2 px-4 py-1.5 rounded-full bg-[#38241C]/80 border border-[#C49152]/40">
+              <span className="font-script text-xl sm:text-2xl text-[#FFF8EE] leading-none">
+                Your Local
+              </span>
+              <span className="font-display italic font-semibold text-base sm:text-lg text-[#E6A94D]">
+                Bakery &amp; Cafe
+              </span>
+            </p>
+          </div>
 
           <span className="text-xs uppercase tracking-[0.22em] text-[#C49152] font-semibold">
             Service {service.number}

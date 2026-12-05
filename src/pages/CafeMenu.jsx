@@ -6,13 +6,24 @@ import { PageHero } from '../components/common/PageHero'
 import { MenuCard } from '../components/menu/MenuCard'
 import { ActionButton } from '../components/common/Button'
 import {
+  breakfastAndToastieExtras,
   cafeSidesAndExtras,
+  drinkExtras,
   menuItems,
   sandwichCustomisations,
 } from '../data/menuData'
 import { businessData } from '../data/businessData'
 
 const cafeSections = [
+  {
+    title: 'Breakfast Menu',
+    items: menuItems.filter((i) => i.category === 'Breakfast'),
+  },
+  {
+    title: 'Toasted Sandwiches',
+    note: 'All toasted sandwich options can be made Gluten Free.',
+    items: menuItems.filter((i) => i.category === 'Toasted Sandwiches'),
+  },
   {
     title: 'Sandwiches & Rolls',
     items: menuItems.filter((i) => i.category === 'Sandwiches & Rolls'),
@@ -34,10 +45,6 @@ const cafeSections = [
     items: menuItems.filter((i) => i.category === 'Hamburgers'),
   },
   {
-    title: 'Breakfast Menu',
-    items: menuItems.filter((i) => i.category === 'Breakfast'),
-  },
-  {
     title: 'Café Lunch Specials',
     items: menuItems.filter((i) => i.category === 'Café Lunch Specials'),
   },
@@ -46,8 +53,20 @@ const cafeSections = [
     items: menuItems.filter((i) => i.category === 'Coffee & Hot Drinks'),
   },
   {
+    title: 'Non Coffee',
+    items: menuItems.filter((i) => i.category === 'Non Coffee'),
+  },
+  {
+    title: 'Teas',
+    items: menuItems.filter((i) => i.category === 'Teas'),
+  },
+  {
     title: 'Cold Drinks',
     items: menuItems.filter((i) => i.category === 'Cold Drinks'),
+  },
+  {
+    title: 'Desserts',
+    items: menuItems.filter((i) => i.category === 'Desserts'),
   },
 ]
 
@@ -55,15 +74,15 @@ export default function CafeMenu() {
   return (
     <PageTransition>
       <SEO
-        title="Café Menu | The Cornish Kitchen — Sandwiches, Burgers, Breakfast & Coffee"
-        description="Good food, great coffee and a warm country welcome. Explore freshly made sandwiches, rolls, hot dogs, steak sandwiches, burgers, breakfast, lunch specials and coffee at The Cornish Kitchen."
+        title="Café Menu | The Cornish Kitchen — Breakfast, Toasties, Burgers & Coffee"
+        description="Good food, great coffee and a warm country welcome. Explore breakfast, toasted sandwiches, fresh sandwiches and rolls, burgers, teas, desserts and barista coffee at The Cornish Kitchen."
         path="/menu/cafe"
       />
 
       <PageHero
         eyebrow="The Cornish Kitchen · Café Menu"
         title="Good Food, Great Coffee & a Warm Country Welcome."
-        description="Freshly made sandwiches and rolls, hearty steak sandwiches, burgers, hot dogs, breakfast plates, lunch specials and barista coffee."
+        description="Hearty breakfasts, toasted sandwiches, freshly made sandwiches and rolls, burgers, hot dogs, desserts and barista-made coffee."
         imageKey="cafeInterior"
         imageAlt="The Cornish Kitchen café interior and counter"
         breadcrumbs={[{ label: 'Our Menu', to: '/menu' }, { label: 'Café Menu' }]}
@@ -130,10 +149,15 @@ export default function CafeMenu() {
 
           {cafeSections.map((section) => (
             <div key={section.title} className="space-y-7">
-              <div className="border-b border-[#795548]/20 pb-3 flex items-baseline justify-between gap-4">
-                <h2 className="font-display heading-md text-[#30241E]">{section.title}</h2>
+              <div className="border-b border-[#795548]/20 pb-3 flex flex-wrap items-baseline justify-between gap-4">
+                <div>
+                  <h2 className="font-display heading-md text-[#30241E]">{section.title}</h2>
+                  {section.note && (
+                    <p className="text-sm italic text-[#795548] mt-1">{section.note}</p>
+                  )}
+                </div>
                 <span className="text-xs uppercase tracking-widest text-[#795548] font-semibold">
-                  {section.items.length} items
+                  {section.items.length} {section.items.length === 1 ? 'item' : 'items'}
                 </span>
               </div>
 
@@ -144,6 +168,52 @@ export default function CafeMenu() {
               </div>
             </div>
           ))}
+
+          {/* Drink Extras */}
+          <div className="rounded-3xl bg-[#E8D8C3]/55 border border-[#795548]/15 p-7 sm:p-10">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#795548] font-semibold">
+              Coffee &amp; Tea Add-Ons
+            </p>
+            <h2 className="font-display heading-md text-[#30241E] mt-1 mb-6">Drink Extras</h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              {drinkExtras.map((extra) => (
+                <div
+                  key={extra.name}
+                  className="rounded-2xl bg-[#FFF8EE] px-4 py-3.5 border border-[#795548]/12 flex items-center justify-between gap-3"
+                >
+                  <span className="font-medium text-sm text-[#30241E]">{extra.name}</span>
+                  <span className="font-semibold text-sm text-[#795548] shrink-0">
+                    {extra.priceLabel}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Breakfast & Toasted Sandwich Extras */}
+          <div className="rounded-3xl bg-[#E8D8C3]/55 border border-[#795548]/15 p-7 sm:p-10">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#795548] font-semibold">
+              Breakfast &amp; Toastie Add-Ons
+            </p>
+            <h2 className="font-display heading-md text-[#30241E] mt-1 mb-6">
+              Breakfast &amp; Sandwich Extras
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {breakfastAndToastieExtras.map((extra) => (
+                <div
+                  key={extra.name}
+                  className="rounded-2xl bg-[#FFF8EE] px-4 py-3.5 border border-[#795548]/12 flex items-center justify-between gap-3"
+                >
+                  <span className="font-medium text-sm text-[#30241E]">{extra.name}</span>
+                  <span className="font-semibold text-sm text-[#795548] shrink-0">
+                    {extra.priceLabel}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Café Sides & Extras */}
           <div className="rounded-3xl bg-[#E8D8C3]/55 border border-[#795548]/15 p-7 sm:p-10">

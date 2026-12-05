@@ -1,6 +1,7 @@
 import { SEO } from '../components/common/SEO'
 import { PageTransition } from '../components/animations/PageTransition'
 import { ResponsiveImage } from '../components/common/ResponsiveImage'
+import { LocalBakeryTag } from '../components/common/PageHero'
 import { ServiceAlternatingBlock } from '../components/services/ServiceAlternatingBlock'
 import { servicesData } from '../data/servicesData'
 
@@ -27,6 +28,9 @@ export default function Services() {
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="mb-4">
+            <LocalBakeryTag />
+          </div>
           <p className="text-xs uppercase tracking-[0.22em] text-[#C49152] font-semibold mb-3">
             Our Services
           </p>

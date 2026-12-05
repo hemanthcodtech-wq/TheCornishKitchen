@@ -2,6 +2,21 @@ import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { ResponsiveImage } from './ResponsiveImage'
 
+export function LocalBakeryTag({ className = '' }) {
+  return (
+    <div
+      className={`inline-flex items-center gap-2 rounded-full bg-[#38241C]/80 border border-[#C49152]/50 px-4 py-1.5 backdrop-blur-xs shadow-sm ${className}`}
+    >
+      <span className="font-script text-xl sm:text-2xl text-[#FFF8EE] leading-none">
+        Your Local
+      </span>
+      <span className="font-display italic font-semibold text-sm sm:text-base text-[#E6A94D] leading-none">
+        Bakery &amp; Cafe
+      </span>
+    </div>
+  )
+}
+
 export function PageHero({
   eyebrow,
   title,
@@ -9,6 +24,7 @@ export function PageHero({
   imageKey = 'heroBakery',
   imageAlt,
   breadcrumbs = [],
+  children,
 }) {
   return (
     <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-[#231510] text-[#FFF8EE] overflow-hidden">
@@ -50,6 +66,10 @@ export function PageHero({
           </nav>
         )}
 
+        <div className="mb-4">
+          <LocalBakeryTag />
+        </div>
+
         {eyebrow && (
           <p className="text-xs uppercase tracking-[0.22em] text-[#C49152] font-semibold mb-3">
             {eyebrow}
@@ -63,6 +83,8 @@ export function PageHero({
             {description}
           </p>
         )}
+
+        {children && <div className="mt-7 flex justify-center">{children}</div>}
       </div>
     </section>
   )

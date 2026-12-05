@@ -1,57 +1,3 @@
-const galleryModules = import.meta.glob('../assets/Gallery/**/*.jpeg', {
-  eager: true,
-  import: 'default',
-})
-
-function galleryPhoto(relativePath) {
-  return galleryModules[`../assets/Gallery/${relativePath}`] || null
-}
-
-const realPhotos = {
-  pastyAndTreats: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.29 AM (3).jpeg'
-  ),
-  bakeryCabinet: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.29 AM.jpeg'
-  ),
-  bigBreakfast: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.29 AM (2).jpeg'
-  ),
-  baconEggRoll: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.26 PM/WhatsApp Image 2026-12-03 at 7.54.53 AM.jpeg'
-  ),
-  baconEggRollCut: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.26 PM/WhatsApp Image 2026-12-03 at 7.54.54 AM.jpeg'
-  ),
-  scrambledEggs: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.33 PM/WhatsApp Image 2026-12-03 at 9.18.53 AM (1).jpeg'
-  ),
-  avoBruschetta: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.33 PM/WhatsApp Image 2026-12-03 at 9.18.53 AM.jpeg'
-  ),
-  frenchToast: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.33 PM/WhatsApp Image 2026-12-03 at 9.18.54 AM.jpeg'
-  ),
-  sandwichesTrays: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.28 AM (1).jpeg'
-  ),
-  sandwichesAssorted: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.30 AM (1).jpeg'
-  ),
-  pastyChipsSalad: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.23 PM/WhatsApp Image 2026-12-03 at 7.54.28 AM.jpeg'
-  ),
-  lunchSpread: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.33 PM/WhatsApp Image 2026-12-03 at 9.18.54 AM (1).jpeg'
-  ),
-  flatWhites: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.36 PM/WhatsApp Image 2026-12-03 at 9.22.27 AM (1).jpeg'
-  ),
-  latteArt: galleryPhoto(
-    'WhatsApp Unknown 2026-12-03 at 3.30.36 PM/WhatsApp Image 2026-12-03 at 9.22.27 AM.jpeg'
-  ),
-}
-
 export const sandwichCustomisations = {
   fillings: ['Ham', 'Beef', 'Chicken', 'Tuna'],
   saladOptions: ['Tomato', 'Lettuce', 'Carrot', 'Pickled Onion', 'Gherkin', 'Beetroot'],
@@ -67,20 +13,39 @@ export const cafeSidesAndExtras = [
   { name: 'Gravy', priceLabel: '$4.50 extra' },
 ]
 
+export const drinkExtras = [
+  { name: 'Milks (Almond, Soy, Oat, Lactose Free, Coconut)', priceLabel: '$1.10' },
+  { name: 'Syrups (Vanilla, Caramel, Hazelnut)', priceLabel: '$1.10' },
+  { name: 'Extra Shot', priceLabel: '$1.10' },
+]
+
+export const breakfastAndToastieExtras = [
+  { name: 'Sauces', priceLabel: '$0.50' },
+  { name: 'Egg, Onion, Cheese', priceLabel: '$2.60' },
+  { name: 'Spinach, Tomato, Mushroom, Lettuce, Pineapple, Gherkin, Beetroot, Hash Brown (1)', priceLabel: '$3.20' },
+  { name: 'Baked Beans, Avocado, Ham', priceLabel: '$4.20' },
+  { name: 'Chipolatas (2), Bacon (1), Mettwurst', priceLabel: '$5.20' },
+  { name: 'Steak, 180g Hamburger Patty, Small Side Salad', priceLabel: '$6.30' },
+]
+
 export const menuCategories = [
   'All Products',
   'Homemade Cornish Pasties',
   'Homemade Pies',
   'Sausage Rolls',
+  'Breakfast',
+  'Toasted Sandwiches',
   'Sandwiches & Rolls',
   'Hot Dogs',
   'Steak Sandwiches',
   'Chicken Burgers',
   'Hamburgers',
-  'Breakfast',
   'Café Lunch Specials',
   'Coffee & Hot Drinks',
+  'Non Coffee',
+  'Teas',
   'Cold Drinks',
+  'Desserts',
 ]
 
 export const menuGroupMeta = {
@@ -98,17 +63,21 @@ export const menuGroupMeta = {
     title: 'Café Menu',
     heading: 'Good Food, Great Coffee & a Warm Country Welcome.',
     description:
-      'Freshly made sandwiches, rolls, hot dogs, steak sandwiches, burgers, hearty breakfasts, lunch specials and barista-made coffee.',
+      'Hearty breakfasts, toasted sandwiches, freshly made sandwiches and rolls, hot dogs, steak sandwiches, burgers, café lunch specials, desserts and barista coffee.',
     categories: [
+      'Breakfast',
+      'Toasted Sandwiches',
       'Sandwiches & Rolls',
       'Hot Dogs',
       'Steak Sandwiches',
       'Chicken Burgers',
       'Hamburgers',
-      'Breakfast',
       'Café Lunch Specials',
       'Coffee & Hot Drinks',
+      'Non Coffee',
+      'Teas',
       'Cold Drinks',
+      'Desserts',
     ],
     heroImageKey: 'cafeInterior',
   },
@@ -117,7 +86,7 @@ export const menuGroupMeta = {
     title: 'Breakfast',
     heading: 'Start Your Morning in Moonta Bay',
     description:
-      'Hearty country breakfasts, bacon & egg rolls and freshly toasted sourdough options served alongside quality espresso coffee.',
+      'Farmers Breakfast, Big Breakfast, Eggs Benedict, Omelets, Pancakes and Bacon & Egg Rolls served with quality espresso coffee.',
     categories: ['Breakfast'],
     heroImageKey: 'breakfastSpread',
   },
@@ -126,8 +95,9 @@ export const menuGroupMeta = {
     title: 'Sandwiches & Lunch',
     heading: 'Freshly Made Sandwiches, Burgers & Lunch',
     description:
-      'Customisable fresh sandwiches and rolls, hot dogs, steak sandwiches, burgers and café lunch specials.',
+      'Toasted sandwiches (Gluten Free available), fresh sandwiches and rolls, hot dogs, steak sandwiches, burgers and café lunch specials.',
     categories: [
+      'Toasted Sandwiches',
       'Sandwiches & Rolls',
       'Hot Dogs',
       'Steak Sandwiches',
@@ -140,10 +110,10 @@ export const menuGroupMeta = {
   drinks: {
     slug: 'drinks',
     title: 'Coffee & Drinks',
-    heading: 'Quality Espresso & Cold Drinks',
+    heading: 'Quality Espresso, Teas & Cold Drinks',
     description:
-      'Espresso, flat whites, cappuccinos, lattes, chai, hot chocolate, teas, iced coffee, milkshakes and chilled drinks.',
-    categories: ['Coffee & Hot Drinks', 'Cold Drinks'],
+      'Barista espresso coffee, specialty lattes, loose-leaf & classic teas, iced coffee, milkshakes and chilled drinks.',
+    categories: ['Coffee & Hot Drinks', 'Non Coffee', 'Teas', 'Cold Drinks'],
     heroImageKey: 'coffeeExperience',
   },
 }
@@ -161,7 +131,6 @@ export const menuItems = [
     description: 'Our signature homemade hand-crimped Cornish pasty baked golden.',
     priceAUD: 7.5,
     available: true,
-    src: realPhotos.pastyAndTreats,
     imageKey: 'cornishPasty',
   },
   {
@@ -173,7 +142,6 @@ export const menuItems = [
     description: 'Wholesome seasoned vegetables wrapped in flaky homemade pastry.',
     priceAUD: 7.5,
     available: true,
-    src: realPhotos.pastyChipsSalad,
     imageKey: 'cornishPasty',
   },
 
@@ -266,7 +234,6 @@ export const menuItems = [
     description: 'Tender chicken in smooth, savoury homemade gravy beneath flaky pastry.',
     priceAUD: 6.8,
     available: true,
-    src: realPhotos.bakeryCabinet,
     imageKey: 'bakedTreats',
   },
 
@@ -282,8 +249,215 @@ export const menuItems = [
     description: 'Golden flaky puff pastry sausage roll baked fresh for lunch or a quick bite.',
     priceAUD: 5.7,
     available: true,
-    src: realPhotos.pastyAndTreats,
     imageKey: 'sausageRoll',
+  },
+
+  // ==========================================
+  // CAFÉ MENU — Breakfast
+  // ==========================================
+  {
+    id: 'farmers-breakfast',
+    name: 'Farmers Breakfast',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'Sausages, hash brown, baked beans, eggs, bacon and toast.',
+    priceAUD: 23.6,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'big-breakfast',
+    name: 'Big Breakfast',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'Grilled tomato, mushrooms, spinach, avocado, eggs, bacon and toast.',
+    priceAUD: 25.7,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'eggs-benedict',
+    name: 'Eggs Benedict',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'English muffin, poached eggs, bacon, spinach, balsamic glaze and hollandaise.',
+    priceAUD: 22.6,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'bacon-and-eggs',
+    name: 'Bacon & Eggs',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'Bacon, eggs cooked to your liking and toast.',
+    priceAUD: 15.2,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'breakfast-burger',
+    name: 'Breakfast Burger',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: '180g burger patty, hash brown, egg, bacon and cheese.',
+    priceAUD: 17.3,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'omelet',
+    name: 'Omelet',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description:
+      'Ham, Cheese & Tomato · Mushroom, Spinach & Tomato · or Create Your Own (choose 3: cheese, ham, tomato, mushroom, spinach, red onion).',
+    priceAUD: 18.9,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'raisin-toast',
+    name: 'Raisin Toast (2pcs)',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'Two thick slices of toasted raisin bread served with butter.',
+    priceAUD: 6.8,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'toast-2pcs',
+    name: 'Toast (2pcs)',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'With butter and your choice of Jam, Vegemite or Peanut Butter.',
+    priceAUD: 5.3,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'pancakes',
+    name: 'Pancakes (1) / (2)',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description:
+      'Choice of Maple syrup, ice-cream, cream & icing sugar · Lemon & sugar · or Nutella, ice-cream, cream & icing sugar.',
+    priceLabel: '$10.50 / $15.20',
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+  {
+    id: 'american-pancakes',
+    name: 'American Pancakes',
+    category: 'Breakfast',
+    menuType: 'cafe',
+    group: 'breakfast',
+    description: 'Pancakes served with crispy bacon, eggs and maple syrup.',
+    priceAUD: 18.9,
+    available: true,
+    imageKey: 'breakfastSpread',
+  },
+
+  // ==========================================
+  // CAFÉ MENU — Toasted Sandwiches (GF Available)
+  // ==========================================
+  {
+    id: 'toastie-ham-cheese',
+    name: 'Ham & Cheese',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Golden toasted sandwich with ham and melted cheese. Gluten Free option available.',
+    priceAUD: 7.9,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-ham-cheese-tomato',
+    name: 'Ham, Cheese & Tomato',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Classic toasted ham, melted cheese and fresh tomato. Gluten Free option available.',
+    priceAUD: 8.9,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-ham-cheese-gherkin',
+    name: 'Ham, Cheese & Gherkin',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Toasted ham, melted cheese and tangy sliced gherkin. Gluten Free option available.',
+    priceAUD: 8.9,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-ham-cheese-pineapple',
+    name: 'Ham, Cheese & Pineapple',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Toasted ham, melted cheese and sweet pineapple. Gluten Free option available.',
+    priceAUD: 8.9,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-mettwurst-cheese',
+    name: 'Mettwurst & Cheese',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Savoury mettwurst and melted cheese toasted golden. Gluten Free option available.',
+    priceAUD: 8.4,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-bacon-egg-cheese',
+    name: 'Bacon, Egg & Cheese',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Hearty toasted sandwich with bacon, egg and melted cheese. Gluten Free option available.',
+    priceAUD: 11.0,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-chicken-cheese-avocado',
+    name: 'Chicken, Cheese & Avocado',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Tender chicken, melted cheese and creamy avocado toasted golden. Gluten Free option available.',
+    priceAUD: 11.0,
+    available: true,
+    imageKey: 'sandwichesLunch',
+  },
+  {
+    id: 'toastie-chicken-cheese-pineapple',
+    name: 'Chicken, Cheese & Pineapple',
+    category: 'Toasted Sandwiches',
+    menuType: 'cafe',
+    group: 'lunch',
+    description: 'Tender chicken, melted cheese and pineapple toasted crisp. Gluten Free option available.',
+    priceAUD: 11.0,
+    available: true,
+    imageKey: 'sandwichesLunch',
   },
 
   // ==========================================
@@ -298,7 +472,6 @@ export const menuItems = [
     description: 'Choice of Ham, Beef, Chicken or Tuna with your pick of fresh salad options.',
     priceAUD: 9.5,
     available: true,
-    src: realPhotos.sandwichesTrays,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -310,7 +483,6 @@ export const menuItems = [
     description: 'Fresh bakery roll filled with your choice of meat and crisp garden salads.',
     priceAUD: 12.0,
     available: true,
-    src: realPhotos.sandwichesAssorted,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -323,7 +495,6 @@ export const menuItems = [
     priceAUD: null,
     available: false,
     unavailableLabel: 'Currently unavailable',
-    src: realPhotos.sandwichesAssorted,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -335,7 +506,6 @@ export const menuItems = [
     description: 'Crispy bacon and freshly cooked egg on soft bakery bread.',
     priceAUD: 9.0,
     available: true,
-    src: realPhotos.baconEggRollCut,
     imageKey: 'breakfastSpread',
   },
   {
@@ -347,7 +517,6 @@ export const menuItems = [
     description: 'Warm sesame bakery roll stacked with crispy bacon and fried egg.',
     priceAUD: 9.9,
     available: true,
-    src: realPhotos.baconEggRoll,
     imageKey: 'breakfastSpread',
   },
   {
@@ -359,7 +528,6 @@ export const menuItems = [
     description: 'Crispy bacon, crisp lettuce and ripe tomato on fresh bread.',
     priceAUD: 9.0,
     available: true,
-    src: realPhotos.sandwichesTrays,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -371,7 +539,6 @@ export const menuItems = [
     description: 'Crispy bacon, fresh lettuce and tomato served on a soft roll.',
     priceAUD: 9.9,
     available: true,
-    src: realPhotos.baconEggRollCut,
     imageKey: 'sandwichesLunch',
   },
 
@@ -435,7 +602,6 @@ export const menuItems = [
     description: 'Tender grilled steak with onion and fresh salad.',
     priceAUD: 12.0,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -447,7 +613,6 @@ export const menuItems = [
     description: 'Grilled steak stacked with onion, egg, bacon, cheese and fresh salad.',
     priceAUD: 15.5,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
 
@@ -463,7 +628,6 @@ export const menuItems = [
     description: 'Tender chicken with crisp salad and creamy mayo on a burger bun.',
     priceAUD: 12.0,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -475,7 +639,6 @@ export const menuItems = [
     description: 'Chicken burger loaded with onion, egg, bacon, cheese, salad and mayo.',
     priceAUD: 15.5,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
 
@@ -491,7 +654,6 @@ export const menuItems = [
     description: 'Savoury beef pattie with onion and crisp salad.',
     priceAUD: 12.0,
     available: true,
-    src: realPhotos.baconEggRoll,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -503,96 +665,40 @@ export const menuItems = [
     description: 'Beef pattie stacked with onion, egg, bacon, cheese and fresh salad.',
     priceAUD: 15.5,
     available: true,
-    src: realPhotos.baconEggRoll,
     imageKey: 'sandwichesLunch',
   },
-
-  // ==========================================
-  // CAFÉ MENU — Breakfast Menu
-  // ==========================================
   {
-    id: 'big-country-breakfast',
-    name: 'Big Country Breakfast',
-    category: 'Breakfast',
+    id: 'cheese-burger',
+    name: 'Cheese Burger',
+    category: 'Hamburgers',
     menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Hearty cooked country breakfast plate with eggs, bacon, grilled tomato and toast.',
-    priceAUD: null,
+    group: 'lunch',
+    description: 'Beef patty, sauce and melted cheese.',
+    priceAUD: 6.5,
     available: true,
-    src: realPhotos.bigBreakfast,
-    imageKey: 'breakfastSpread',
+    imageKey: 'sandwichesLunch',
   },
   {
-    id: 'bacon-eggs-on-toast',
-    name: 'Bacon & Eggs on Toast',
-    category: 'Breakfast',
+    id: 'vegan-hamburger-plain',
+    name: 'Vegan Hamburger Plain',
+    category: 'Hamburgers',
     menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Crispy bacon and cooked eggs served on warm buttered toast.',
-    priceAUD: null,
+    group: 'lunch',
+    description: 'Plant-based patty, sauce and cheese.',
+    priceAUD: 8.5,
     available: true,
-    src: realPhotos.bigBreakfast,
-    imageKey: 'breakfastSpread',
+    imageKey: 'sandwichesLunch',
   },
   {
-    id: 'scrambled-eggs-on-toast',
-    name: 'Scrambled Eggs on Toast',
-    category: 'Breakfast',
+    id: 'vegan-hamburger-lot',
+    name: 'Vegan Hamburger With The Lot',
+    category: 'Hamburgers',
     menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Fluffy scrambled eggs served on toasted sourdough bread.',
-    priceAUD: null,
+    group: 'lunch',
+    description: 'Plant-based patty with sauce, onion, cheese, lettuce, tomato and bacon.',
+    priceAUD: 18.0,
     available: true,
-    src: realPhotos.scrambledEggs,
-    imageKey: 'breakfastSpread',
-  },
-  {
-    id: 'eggs-benedict',
-    name: 'Eggs Benedict',
-    category: 'Breakfast',
-    menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Poached eggs on toasted bread with classic café accompaniments.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.avoBruschetta,
-    imageKey: 'breakfastSpread',
-  },
-  {
-    id: 'smashed-avocado-on-toast',
-    name: 'Smashed Avocado on Toast',
-    category: 'Breakfast',
-    menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Smashed avocado, diced tomato, poached egg and balsamic glaze on sourdough.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.avoBruschetta,
-    imageKey: 'breakfastSpread',
-  },
-  {
-    id: 'bacon-egg-breakfast-roll',
-    name: 'Bacon & Egg Breakfast Roll',
-    category: 'Breakfast',
-    menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Morning roll filled with smoky bacon and freshly cooked egg.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.baconEggRoll,
-    imageKey: 'breakfastSpread',
-  },
-  {
-    id: 'breakfast-wrap',
-    name: 'Breakfast Wrap',
-    category: 'Breakfast',
-    menuType: 'cafe',
-    group: 'breakfast',
-    description: 'Warm breakfast wrap ideal for mornings on the move.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.frenchToast,
-    imageKey: 'breakfastSpread',
+    imageKey: 'sandwichesLunch',
   },
 
   // ==========================================
@@ -607,7 +713,6 @@ export const menuItems = [
     description: 'Golden crumbed chicken schnitzel served with hot chips and fresh salad.',
     priceAUD: null,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -619,7 +724,6 @@ export const menuItems = [
     description: 'Crisp battered or crumbed fish fillets served with hot chips and salad.',
     priceAUD: null,
     available: true,
-    src: realPhotos.lunchSpread,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -631,7 +735,6 @@ export const menuItems = [
     description: 'Tender chicken, crisp cos lettuce and creamy dressing in a soft wrap.',
     priceAUD: null,
     available: true,
-    src: realPhotos.sandwichesAssorted,
     imageKey: 'sandwichesLunch',
   },
   {
@@ -643,29 +746,6 @@ export const menuItems = [
     description: 'Warm grilled chicken breast with fresh salad on bakery bread.',
     priceAUD: null,
     available: true,
-    src: realPhotos.sandwichesTrays,
-    imageKey: 'sandwichesLunch',
-  },
-  {
-    id: 'ham-cheese-toastie',
-    name: 'Ham & Cheese Toastie',
-    category: 'Café Lunch Specials',
-    menuType: 'cafe',
-    group: 'lunch',
-    description: 'Leg ham and melted cheddar cheese pressed golden and crisp.',
-    priceAUD: null,
-    available: true,
-    imageKey: 'sandwichesLunch',
-  },
-  {
-    id: 'chicken-cheese-toastie',
-    name: 'Chicken & Cheese Toastie',
-    category: 'Café Lunch Specials',
-    menuType: 'cafe',
-    group: 'lunch',
-    description: 'Seasoned chicken with melted cheddar cheese in golden toasted bread.',
-    priceAUD: null,
-    available: true,
     imageKey: 'sandwichesLunch',
   },
 
@@ -673,51 +753,14 @@ export const menuItems = [
   // CAFÉ MENU — Coffee & Hot Drinks
   // ==========================================
   {
-    id: 'espresso',
-    name: 'Espresso',
+    id: 'short-black',
+    name: 'Short Black',
     category: 'Coffee & Hot Drinks',
     menuType: 'cafe',
     group: 'drinks',
-    description: 'Rich, full-bodied single or double shot of freshly extracted espresso.',
-    priceAUD: null,
+    description: 'Rich, full-bodied single shot of freshly extracted espresso.',
+    priceLabel: 'Cup $4.20',
     available: true,
-    src: realPhotos.latteArt,
-    imageKey: 'coffeeExperience',
-  },
-  {
-    id: 'flat-white',
-    name: 'Flat White',
-    category: 'Coffee & Hot Drinks',
-    menuType: 'cafe',
-    group: 'drinks',
-    description: 'Velvety microfoam poured over smooth espresso.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.flatWhites,
-    imageKey: 'coffeeExperience',
-  },
-  {
-    id: 'cappuccino',
-    name: 'Cappuccino',
-    category: 'Coffee & Hot Drinks',
-    menuType: 'cafe',
-    group: 'drinks',
-    description: 'Espresso topped with steamed milk, creamy foam and chocolate dusting.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.latteArt,
-    imageKey: 'coffeeExperience',
-  },
-  {
-    id: 'latte',
-    name: 'Latte',
-    category: 'Coffee & Hot Drinks',
-    menuType: 'cafe',
-    group: 'drinks',
-    description: 'Mellow espresso balanced with silky steamed milk.',
-    priceAUD: null,
-    available: true,
-    src: realPhotos.flatWhites,
     imageKey: 'coffeeExperience',
   },
   {
@@ -727,9 +770,41 @@ export const menuItems = [
     menuType: 'cafe',
     group: 'drinks',
     description: 'Double espresso extracted over hot water to keep the golden crema.',
-    priceAUD: null,
+    priceLabel: 'Cup $5.30 · Mug $6.30',
     available: true,
-    src: realPhotos.latteArt,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'cappuccino',
+    name: 'Cappuccino',
+    category: 'Coffee & Hot Drinks',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Espresso topped with steamed milk, creamy foam and chocolate dusting.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'latte',
+    name: 'Latte',
+    category: 'Coffee & Hot Drinks',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Mellow espresso balanced with silky steamed milk.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'flat-white',
+    name: 'Flat White',
+    category: 'Coffee & Hot Drinks',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Velvety microfoam poured over smooth espresso.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
     imageKey: 'coffeeExperience',
   },
   {
@@ -739,43 +814,115 @@ export const menuItems = [
     menuType: 'cafe',
     group: 'drinks',
     description: 'Espresso blended with rich chocolate and steamed milk.',
-    priceAUD: null,
+    priceLabel: 'Cup $5.80 · Mug $6.80',
     available: true,
-    src: realPhotos.flatWhites,
     imageKey: 'coffeeExperience',
   },
+  {
+    id: 'dirty-chai',
+    name: 'Dirty Chai',
+    category: 'Coffee & Hot Drinks',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Spiced chai latte finished with a fresh shot of espresso.',
+    priceLabel: 'Cup $5.80 · Mug $6.80',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+
+  // ==========================================
+  // CAFÉ MENU — Non Coffee
+  // ==========================================
   {
     id: 'hot-chocolate',
     name: 'Hot Chocolate',
-    category: 'Coffee & Hot Drinks',
+    category: 'Non Coffee',
     menuType: 'cafe',
     group: 'drinks',
     description: 'Smooth, comforting cocoa whisked with steamed milk.',
-    priceAUD: null,
+    priceLabel: 'Cup $5.30 · Mug $6.30',
     available: true,
-    src: realPhotos.latteArt,
     imageKey: 'coffeeExperience',
   },
   {
-    id: 'chai-latte',
-    name: 'Chai Latte',
-    category: 'Coffee & Hot Drinks',
+    id: 'bounty-chocolate',
+    name: 'Bounty Chocolate',
+    category: 'Non Coffee',
     menuType: 'cafe',
     group: 'drinks',
-    description: 'Warm spiced chai steeped with velvety steamed milk.',
-    priceAUD: null,
+    description: 'Rich chocolate blended with coconut and steamed milk.',
+    priceLabel: 'Cup $6.30 · Mug $7.40',
     available: true,
-    src: realPhotos.flatWhites,
     imageKey: 'coffeeExperience',
   },
   {
-    id: 'tea',
-    name: 'Tea',
-    category: 'Coffee & Hot Drinks',
+    id: 'spice-vanilla-chai',
+    name: 'Spice / Vanilla Chai',
+    category: 'Non Coffee',
     menuType: 'cafe',
     group: 'drinks',
-    description: 'Freshly brewed classic black and herbal teas.',
-    priceAUD: null,
+    description: 'Aromatic spiced or vanilla chai steeped with velvety steamed milk.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'turmeric-latte',
+    name: 'Turmeric Latte',
+    category: 'Non Coffee',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Warm golden turmeric spice blend steamed with silky milk.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'beetroot-latte',
+    name: 'Beetroot Latte',
+    category: 'Non Coffee',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Earthy, vibrant beetroot blend whisked with steamed milk.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'matcha-latte',
+    name: 'Matcha Latte',
+    category: 'Non Coffee',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Ceremonial green tea matcha whisked with creamy steamed milk.',
+    priceLabel: 'Cup $5.30 · Mug $6.30',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+  {
+    id: 'babychino',
+    name: 'Babychino',
+    category: 'Non Coffee',
+    menuType: 'cafe',
+    group: 'drinks',
+    description: 'Warm frothed milk topped with a gentle dusting of chocolate.',
+    priceLabel: 'Cup $4.20',
+    available: true,
+    imageKey: 'coffeeExperience',
+  },
+
+  // ==========================================
+  // CAFÉ MENU — Teas
+  // ==========================================
+  {
+    id: 'specialty-teas',
+    name: 'Teas (Cup / Mug / Pot)',
+    category: 'Teas',
+    menuType: 'cafe',
+    group: 'drinks',
+    description:
+      'Lipton, English Breakfast, Rooibos, Lemon/Ginger, Green, Peppermint, Earl Grey, Camomile, French Earl Grey.',
+    priceLabel: 'Cup $4.20 · Mug $4.70 · Pot for 1 $5.80 · Pot for 2 $6.80',
     available: true,
     imageKey: 'cafeInterior',
   },
@@ -837,5 +984,21 @@ export const menuItems = [
     priceAUD: null,
     available: true,
     imageKey: 'icedBeverages',
+  },
+
+  // ==========================================
+  // CAFÉ MENU — Desserts
+  // ==========================================
+  {
+    id: 'nut-sundae',
+    name: 'Nut Sundae',
+    category: 'Desserts',
+    menuType: 'cafe',
+    group: 'cafe',
+    description:
+      'Peters (GF) ice-cream, nuts, cream, wafer stick and your choice of topping: Chocolate, Vanilla, Strawberry, Lime, Caramel or Banana.',
+    priceAUD: 10.0,
+    available: true,
+    imageKey: 'bakedTreats',
   },
 ]
